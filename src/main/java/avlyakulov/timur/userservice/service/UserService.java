@@ -1,23 +1,28 @@
 package avlyakulov.timur.userservice.service;
 
-import avlyakulov.timur.userservice.dto.BirthDateRange;
-import avlyakulov.timur.userservice.dto.UserRequest;
-import avlyakulov.timur.userservice.dto.UserRequestUpdate;
-import avlyakulov.timur.userservice.model.User;
+import avlyakulov.timur.userservice.dto.UserDto;
+import avlyakulov.timur.userservice.entity.User;
+import avlyakulov.timur.userservice.mapper.UserMapper;
+import avlyakulov.timur.userservice.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-public interface UserService {
+@Service
+public class UserService {
 
-    List<User> findAll();
+    @Autowired
+    private UserRepository userRepository;
 
-    User createUser(User user);
+    @Autowired
+    private UserMapper userMapper;
 
-    User updateUser(String email, UserRequestUpdate userUpdated);
-
-    User updateAllUserFields(String email, User user);
-
-    void deleteUser(String email);
-
-    List<User> findUsersByRangeDates(BirthDateRange birthDateRange);
+    @Transactional(readOnly = true)
+    public List<UserDto> getUsers() {
+        List<User> users = userRepository.findAllWithPosts();
+        userRepository.findAllWithGroups();
+        return userMapper.toUserDtos(users);
+    }
 }
