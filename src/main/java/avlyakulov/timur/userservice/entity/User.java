@@ -1,5 +1,6 @@
 package avlyakulov.timur.userservice.entity;
 
+import avlyakulov.timur.userservice.converter.UserStatusConverter;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,6 +23,9 @@ public class User {
 
     @Column(unique = true)
     private String email;
+
+    @Column(name = "status")
+    private UserStatus userStatus;
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Post> posts;

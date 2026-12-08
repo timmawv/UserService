@@ -1,8 +1,8 @@
-# Test task for Clear Solutions
+# Great Example of Cartesian Product and how to solve it
 
 ## Description
 
-Task is to app which creates user entities from json, and we can do crud operations.
+This service has user as entity and it has relationship
 
 ## Postman collection for testing
 [Open postman collection](postman_test_collection/users.postman_collection.json)

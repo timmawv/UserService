@@ -2,6 +2,7 @@ package avlyakulov.timur.userservice.service;
 
 import avlyakulov.timur.userservice.dto.UserDto;
 import avlyakulov.timur.userservice.entity.User;
+import avlyakulov.timur.userservice.entity.UserStatus;
 import avlyakulov.timur.userservice.mapper.UserMapper;
 import avlyakulov.timur.userservice.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,5 +25,13 @@ public class UserService {
         List<User> users = userRepository.findAllWithPosts();
         userRepository.findAllWithGroups();
         return userMapper.toUserDtos(users);
+    }
+
+    @Transactional
+    public void saveUser() {
+        User user = new User();
+        user.setUserStatus(UserStatus.GROUP);
+        user.setEmail("test@gmail.com");
+        userRepository.save(user);
     }
 }
